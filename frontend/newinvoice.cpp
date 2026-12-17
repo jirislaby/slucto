@@ -167,9 +167,11 @@ void NewInvoice::newItm()
 
 static void setFilter(QSqlTableModel &model, const QString &str)
 {
-    if (str.length() && !str.contains('\'')) {
-        /* SQL injection */
-        model.setFilter(QString("name LIKE '\%%1\%'").arg(str));
+    if (str.length()) {
+        /* escape quotes to avoid SQL injection */
+        QString escaped(str);
+        escaped.replace('\'', "''");
+        model.setFilter(QString("name LIKE '%%1%'").arg(escaped));
     } else
         model.setFilter(QString());
 }
