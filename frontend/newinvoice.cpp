@@ -80,6 +80,8 @@ void NewInvoice::buttonsEnable()
 void NewInvoice::currentChanged()
 {
     buttonsEnable();
+    ui->printInvButton->setEnabled(false);
+    ui->pdfInvButton->setEnabled(false);
 
     if (ui->tabWidget->currentWidget() == ui->tab_sum) {
         QDate curr = QDate::currentDate();
@@ -182,7 +184,7 @@ void NewInvoice::filterRcv(QString str)
 
 void NewInvoice::createInv()
 {
-    relModel.submitAll();
+    QSqlDatabase db = QSqlDatabase::database();
     QSqlTableModel invoice;
     invoice.setTable("invoice");
     QSqlRecord rec = invoice.record();
@@ -191,11 +193,28 @@ void NewInvoice::createInv()
     rec.setValue("issuance", ui->issEdit->dateTime().toSecsSinceEpoch());
     rec.setValue("due", ui->dueEdit->dateTime().toSecsSinceEpoch());
     qDebug() << rec;
-    if (invoice.insertRecord(-1, rec)) {
-        ui->printInvButton->setEnabled(true);
-        ui->pdfInvButton->setEnabled(true);
-    } else
+
+    /* the invoice has to exist before its items (foreign key) */
+    db.transaction();
+    if (!invoice.insertRecord(-1, rec)) {
         qWarning() << "cannot insert invoice" << invoice.lastError();
+        db.rollback();
+        return;
+    }
+    if (!relModel.submitAll()) {
+        qWarning() << "cannot insert invoice items" << relModel.lastError();
+        db.rollback();
+        return;
+    }
+    if (!db.commit()) {
+        qWarning() << "cannot commit invoice" << db.lastError();
+        db.rollback();
+        return;
+    }
+
+    ui->createInvButton->setEnabled(false);
+    ui->printInvButton->setEnabled(true);
+    ui->pdfInvButton->setEnabled(true);
 }
 
 void NewInvoice::printInv()
