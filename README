@@ -4,3 +4,8 @@ SlUcto
 
 SlUcto is a simple accounting program to generate invoices. It is written in
 perl (the commandline part) and Qt (the GUI).
+
+Invoices are rendered and printed (or saved as PDF) directly by the GUI. The
+layout is defined by the HTML template frontend/faktura.html which is built
+into the binary. It can be overridden by placing a modified copy to
+~/.config/slucto/faktura.html.

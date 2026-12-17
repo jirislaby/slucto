@@ -16,14 +16,15 @@ public:
     explicit PrintInvoice(QWidget *parent = 0);
     ~PrintInvoice();
 
-    static void printInvoice(int id);
-
 private slots:
     void printInvoice();
+    void savePdf();
 
 private:
     Ui::PrintInvoice *ui;
     QSqlQueryModel model;
+
+    QList<int> selectedIds();
 };
 
 #endif // PRINTINVOICE_H

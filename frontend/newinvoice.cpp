@@ -3,7 +3,7 @@
 #include <QScreen>
 
 #include "newinvoice.h"
-#include "printinvoice.h"
+#include "invoiceprinter.h"
 #include "ui_newinvoice.h"
 
 NewInvoice::NewInvoice(QWidget *parent) :
@@ -13,6 +13,8 @@ NewInvoice::NewInvoice(QWidget *parent) :
     ui->setupUi(this);
     setGeometry(QStyle::alignedRect(Qt::LeftToRight, Qt::AlignCenter,
 	    size(), qApp->primaryScreen()->availableGeometry()));
+
+    connect(ui->pdfInvButton, &QPushButton::clicked, this, &NewInvoice::savePdf);
 
     buttonsEnable();
     setupModels();
@@ -189,13 +191,19 @@ void NewInvoice::createInv()
     rec.setValue("issuance", ui->issEdit->dateTime().toSecsSinceEpoch());
     rec.setValue("due", ui->dueEdit->dateTime().toSecsSinceEpoch());
     qDebug() << rec;
-    if (invoice.insertRecord(-1, rec))
+    if (invoice.insertRecord(-1, rec)) {
         ui->printInvButton->setEnabled(true);
-    else
+        ui->pdfInvButton->setEnabled(true);
+    } else
         qWarning() << "cannot insert invoice" << invoice.lastError();
 }
 
 void NewInvoice::printInv()
 {
-    PrintInvoice::printInvoice(ui->invNOBox->value());
+    InvoicePrinter::preview(ui->invNOBox->value(), this);
+}
+
+void NewInvoice::savePdf()
+{
+    InvoicePrinter::savePdf(ui->invNOBox->value(), this);
 }

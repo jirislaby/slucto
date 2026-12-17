@@ -54,6 +54,13 @@
        </spacer>
       </item>
       <item>
+       <widget class="QPushButton" name="pdfButton">
+        <property name="text">
+         <string>Uložit &amp;PDF</string>
+        </property>
+       </widget>
+      </item>
+      <item>
        <widget class="QPushButton" name="prnButton">
         <property name="text">
          <string>&amp;Tisk</string>

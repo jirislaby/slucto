@@ -33,6 +33,7 @@ private slots:
 
     void createInv();
     void printInv();
+    void savePdf();
 
 private:
     Ui::NewInvoice *ui;

@@ -1,0 +1,88 @@
+<!--
+  Invoice template for slucto. Rendered by QTextDocument, so only the
+  supported HTML/CSS subset can be used:
+  https://doc.qt.io/qt-6/richtext-html-subset.html
+
+  A copy can be placed to ~/.config/slucto/faktura.html to override this one.
+
+  Placeholders: @FAKTURA@ @VARIABILNI@ @VYSTAVENI@ @SPLATNOST@
+  @PRIJEMCENAZEV@ @PRIJEMCEADR1@ @PRIJEMCEADR2@ @PRIJEMCEADR3@ @PRIJEMCEIC@
+  @POLOZKY@ (table rows of items) @CELKEM@
+
+  Everything after the PATICKA marker is placed at the bottom of the page.
+-->
+<html>
+<head>
+<style>
+  body { font-size: 11pt; }
+  table.frame { border-collapse: collapse; }
+  td.box { border: 1px solid black; padding: 4px; vertical-align: top; }
+  td.even { background-color: #ffffff; }
+  td.odd { background-color: #ececec; }
+  td.num { text-align: right; }
+  th { text-align: left; font-weight: normal;
+       border-bottom: 1.5px solid black; }
+  th.num { text-align: right; }
+  td.sum { border-top: 1.5px solid black; }
+</style>
+</head>
+<body>
+
+<p align="right"><b>Faktura č.&nbsp;@FAKTURA@</b></p>
+
+<table class="frame" width="100%" cellspacing="0">
+<tr>
+  <td class="box" rowspan="2" width="40%">
+    Dodavatel:<br><br>
+    <b>Jiří Slabý</b><br>
+    Oblá 56<br>
+    634 00, Brno<br>
+    <br>
+    IČ: 05850576<br>
+    Banka: mBank<br>
+    Číslo účtu: 670100-2202003268/6210<br>
+  </td>
+  <td class="box">Variabilní symbol: @VARIABILNI@</td>
+</tr>
+<tr>
+  <td class="box">
+    Příjemce:
+    <table cellspacing="0" cellpadding="1" style="margin-left: 20px;">
+      <tr><td><b>@PRIJEMCENAZEV@</b></td></tr>
+      <tr><td>@PRIJEMCEADR1@</td></tr>
+      <tr><td>@PRIJEMCEADR2@</td></tr>
+      <tr><td>@PRIJEMCEADR3@</td></tr>
+      <tr><td>IČ: @PRIJEMCEIC@</td></tr>
+    </table>
+  </td>
+</tr>
+</table>
+
+<table cellspacing="0" cellpadding="2" style="margin-top: 6px;">
+  <tr><td>Datum vystavení:</td><td width="15"></td><td>@VYSTAVENI@</td></tr>
+  <tr><td>Datum splatnosti:</td><td></td><td>@SPLATNOST@</td></tr>
+  <tr><td>Platba:</td><td></td><td>převodem na účet</td></tr>
+</table>
+
+<table width="100%" cellspacing="0" cellpadding="3" style="margin-top: 40px;">
+  <thead><tr>
+    <th>Položka</th>
+    <th class="num">Množ.</th>
+    <th class="num">Jedn. cena</th>
+    <th class="num">Celkem</th>
+  </tr></thead>
+@POLOZKY@
+  <tr>
+    <td class="sum num" colspan="3">Celkem Kč</td>
+    <td class="sum num"><b>@CELKEM@</b></td>
+  </tr>
+</table>
+
+<!--PATICKA-->
+<p style="font-size: 11pt;">
+Dodavatel není plátce DPH.<br>
+Dodavatel je registrován v živnostenském rejstříku.
+</p>
+
+</body>
+</html>

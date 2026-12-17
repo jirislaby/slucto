@@ -3,6 +3,7 @@
 #include <QMessageBox>
 #include <QScreen>
 
+#include "invoiceprinter.h"
 #include "printinvoice.h"
 #include "ui_printinvoice.h"
 
@@ -25,6 +26,8 @@ PrintInvoice::PrintInvoice(QWidget *parent) :
     model.setHeaderData(3, Qt::Horizontal, "Datum splatnosti");
     ui->invView->setModel(&model);
     ui->invView->resizeColumnsToContents();
+
+    connect(ui->pdfButton, &QPushButton::clicked, this, &PrintInvoice::savePdf);
 }
 
 PrintInvoice::~PrintInvoice()
@@ -32,25 +35,31 @@ PrintInvoice::~PrintInvoice()
     delete ui;
 }
 
-void PrintInvoice::printInvoice(int id)
+QList<int> PrintInvoice::selectedIds()
 {
-        QProcess process;
-        process.start("slucto_cli", QStringList() << QString::number(id));
-        process.waitForFinished(-1);
-	//qDebug() << "exit code" << process.exitCode();
+    QList<int> ids;
+    const QItemSelectionModel *sm = ui->invView->selectionModel();
+    if (!sm->hasSelection()) {
+        QMessageBox::critical(this, "Chyba", "Není zvolena žádná faktura k tisku!");
+        return ids;
+    }
+    const QModelIndexList rows = sm->selectedRows();
+    for (const QModelIndex &i : rows)
+        ids << model.record(i.row()).value("id").toInt();
+
+    return ids;
 }
 
 void PrintInvoice::printInvoice()
 {
-    QItemSelectionModel *sm = ui->invView->selectionModel();
-    if (!sm->hasSelection()) {
-        QMessageBox::critical(this, "Chyba", "Není zvolena žádná faktura k tisku!");
-        return;
-    }
-    for (QModelIndex &i : sm->selectedRows()) {
-        qulonglong id = model.record(i.row()).value("id").toULongLong();
-	//qDebug() << "row" << i.row() << "id" << id;
+    const QList<int> ids = selectedIds();
+    for (int id : ids)
+        InvoicePrinter::preview(id, this);
+}
 
-        printInvoice(id);
-    }
+void PrintInvoice::savePdf()
+{
+    const QList<int> ids = selectedIds();
+    for (int id : ids)
+        InvoicePrinter::savePdf(id, this);
 }

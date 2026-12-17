@@ -251,7 +251,7 @@
          </widget>
         </item>
         <item>
-         <layout class="QHBoxLayout" name="horizontalLayout_5" stretch="0,0">
+         <layout class="QHBoxLayout" name="horizontalLayout_5" stretch="0,0,0">
           <item>
            <widget class="QPushButton" name="createInvButton">
             <property name="enabled">
@@ -275,6 +275,16 @@
             </property>
             <property name="text">
              <string>Tisk faktury</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pdfInvButton">
+            <property name="enabled">
+             <bool>false</bool>
+            </property>
+            <property name="text">
+             <string>Uložit PDF</string>
             </property>
            </widget>
           </item>
