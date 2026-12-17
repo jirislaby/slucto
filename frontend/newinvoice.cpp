@@ -34,8 +34,8 @@ void NewInvoice::setupModels()
     ui->rcvView->resizeColumnsToContents();
 
     itmModel.setTable("item");
-    itmModel.select();
     itmModel.setSort(1, Qt::AscendingOrder);
+    itmModel.select();
     itmModel.setHeaderData(1, Qt::Horizontal, "Název");
     itmModel.setHeaderData(2, Qt::Horizontal, "Cena");
     const int first = 3;
@@ -44,8 +44,8 @@ void NewInvoice::setupModels()
     itmModel.setHeaderData(first, Qt::Horizontal, "Počet");
     itmModel.insertColumn(first + 1);
     itmModel.setHeaderData(first + 1, Qt::Horizontal, "Poznámka");
-    ui->itmView->setColumnHidden(0, true);
     ui->itmView->setModel(&itmModel);
+    ui->itmView->setColumnHidden(0, true);
     for (int c = 0; c <= first; c++)
         ui->itmView->resizeColumnToContents(c);
     ui->itmView->setColumnWidth(first, ui->itmView->columnWidth(first) + 20);
