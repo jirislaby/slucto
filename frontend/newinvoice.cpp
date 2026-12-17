@@ -111,19 +111,27 @@ void NewInvoice::currentChanged()
 
         relModel.setFilter(QString("id_invoice = %1").arg(id));
 
-        QVector<int> cnts = itmModel.getCounts();
-        for (int i = 0; i < cnts.count(); i++)  {
-            if (!cnts[i])
+        QSqlQuery priceQuery;
+        priceQuery.prepare("SELECT price FROM item WHERE id = :id");
+        const QMap<int, int> &cnts = itmModel.getCounts();
+        for (auto it = cnts.cbegin(); it != cnts.cend(); ++it)  {
+            const int itemId = it.key();
+            if (!it.value())
                 continue;
 
-            QSqlRecord itemRec = itmModel.record(i);
+            priceQuery.bindValue(":id", itemId);
+            if (!priceQuery.exec() || !priceQuery.next()) {
+                qWarning() << "cannot find item" << itemId << priceQuery.lastError();
+                continue;
+            }
+
             QSqlRecord rec = relModel.record();
             rec.setValue("id_invoice", id);
-            rec.setValue("id_item", itemRec.value("id").toInt());
-            rec.setValue("name", itemRec.value("id").toString());
-            rec.setValue("count", cnts[i]);
-            rec.setValue("price", itemRec.value("price").toDouble());
-            rec.setValue("note", itmModel.getComment(i));
+            rec.setValue("id_item", itemId);
+            rec.setValue("name", itemId);
+            rec.setValue("count", it.value());
+            rec.setValue("price", priceQuery.value(0).toDouble());
+            rec.setValue("note", itmModel.getComment(itemId));
             if (!relModel.insertRecord(-1, rec)) {
                 qWarning() << relModel.lastError();
                 break;

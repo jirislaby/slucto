@@ -1,17 +1,21 @@
 #ifndef ITEMMODEL_H
 #define ITEMMODEL_H
 
+#include <QMap>
 #include <QModelIndex>
 #include <QSqlTableModel>
+#include <QString>
 #include <Qt>
-#include <QVector>
 
 class ItemModel : public QSqlTableModel
 {
 private:
-    QVector<int> counts;
-    QVector<QString> comments;
+    /* indexed by item ID, so that they survive filtering/sorting */
+    QMap<int, int> counts;
+    QMap<int, QString> comments;
     int first;
+
+    QVariant itemId(int row) const;
 
 public:
     ItemModel() : counts(), comments(), first(0) {}
@@ -22,8 +26,8 @@ public:
     Qt::ItemFlags flags(const QModelIndex &index) const;
 
     void setFirst(int first) { this->first = first; }
-    const QVector<int> getCounts() { return counts; }
-    const QString getComment(int i) { return comments[i]; }
+    const QMap<int, int> &getCounts() const { return counts; }
+    QString getComment(int id) const { return comments.value(id); }
 };
 
 #endif // ITEMMODEL_H

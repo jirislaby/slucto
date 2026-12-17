@@ -2,6 +2,11 @@
 
 #include "itemmodel.h"
 
+QVariant ItemModel::itemId(int row) const
+{
+    return QSqlTableModel::data(QSqlTableModel::index(row, 0), Qt::EditRole);
+}
+
 QVariant ItemModel::data(const QModelIndex &index, int role) const
 {
     if (index.column() < first)
@@ -10,19 +15,12 @@ QVariant ItemModel::data(const QModelIndex &index, int role) const
     if (role != Qt::DisplayRole && role != Qt::EditRole)
         return QVariant();
 
+    int id = itemId(index.row()).toInt();
     int col = index.column();
     if (col == first) {
-        if (index.row() >= counts.size())
-            return QVariant(0);
-        QVariant res = counts[index.row()];
-//        qDebug() << "getData 3" << res;
-        return res;
+        return counts.value(id, 0);
     } else if (col == first + 1) {
-        if (index.row() >= comments.size())
-            return QVariant("");
-        QVariant res = comments[index.row()];
-//        qDebug() << "getData 4" << res;
-        return res;
+        return comments.value(id, QString(""));
     } else {
         qWarning("unhandled column");
         return QVariant();
@@ -35,19 +33,24 @@ bool ItemModel::setData(const QModelIndex &index, const QVariant &value,
     if (index.column() < first || role != Qt::EditRole)
         return QSqlTableModel::setData(index, value, role);
 
-    if (index.row() >= counts.count()) {
-        counts.resize(index.row() + 1);
-        comments.resize(index.row() + 1);
+    QVariant idVar = itemId(index.row());
+    if (idVar.isNull()) {
+        /* the item is not stored in the DB yet */
+        return false;
     }
+    int id = idVar.toInt();
 
     int col = index.column();
     if (col == first) {
         int val = value.toInt();
         if (val < 0)
             return false;
-        counts[index.row()] = val;
+        if (val)
+            counts[id] = val;
+        else
+            counts.remove(id);
     } else if (col == first + 1) {
-        comments[index.row()] = value.toString();
+        comments[id] = value.toString();
     } else {
         qWarning("unhandled column");
         return false;
@@ -55,7 +58,6 @@ bool ItemModel::setData(const QModelIndex &index, const QVariant &value,
 
     emit dataChanged(index, index);
 
-//    qDebug() << __func__ << index << value << role;
     return true;
 }
 
