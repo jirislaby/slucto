@@ -20,6 +20,7 @@
 #include <QUrl>
 #include <QVariant>
 
+#include "database.h"
 #include "invoiceprinter.h"
 
 namespace {
@@ -86,7 +87,7 @@ bool loadInvoice(int id, Invoice &inv, QString &error)
     inv.rcvStreet = query.value(4).toString();
     inv.rcvCity = query.value(5).toString();
     inv.rcvZip = query.value(6).toString();
-    inv.rcvIC = query.value(7).toString();
+    inv.rcvIC = Database::formatIC(query.value(7));
 
     query.prepare("SELECT item.name, invoice_item.note, invoice_item.count, "
                   "invoice_item.price "

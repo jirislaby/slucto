@@ -1,10 +1,28 @@
 #include <QApplication>
 #include <QDebug>
 #include <QScreen>
+#include <QStyledItemDelegate>
 
+#include "database.h"
 #include "newinvoice.h"
 #include "invoiceprinter.h"
 #include "ui_newinvoice.h"
+
+namespace {
+
+/* shows IČ with leading zeros */
+class ICDelegate : public QStyledItemDelegate
+{
+public:
+    using QStyledItemDelegate::QStyledItemDelegate;
+
+    QString displayText(const QVariant &value, const QLocale &) const override
+    {
+        return Database::formatIC(value);
+    }
+};
+
+}
 
 NewInvoice::NewInvoice(QWidget *parent) :
     QMainWindow(parent),
@@ -31,6 +49,8 @@ void NewInvoice::setupModels()
     rcvModel.setHeaderData(3, Qt::Horizontal, "Město");
     rcvModel.setHeaderData(4, Qt::Horizontal, "PSČ");
     ui->rcvView->setModel(&rcvModel);
+    ui->rcvView->setItemDelegateForColumn(rcvModel.fieldIndex("ic"),
+                                          new ICDelegate(ui->rcvView));
     ui->rcvView->resizeColumnsToContents();
 
     itmModel.setTable("item");
@@ -93,7 +113,7 @@ void NewInvoice::currentChanged()
             return;
         int row = selModel->selectedRows()[0].row();
         const QSqlRecord rec = rcvModel.record(row);
-        ui->ICEdit->setText(rec.value("ic").toString());
+        ui->ICEdit->setText(Database::formatIC(rec.value("ic")));
         ui->nameEdit->setText(rec.value("name").toString());
         ui->cityEdit->setText(rec.value("city").toString());
 

@@ -2,6 +2,7 @@
 #define DATABASE_H
 
 #include <QString>
+#include <QVariant>
 
 namespace Database {
 
@@ -13,6 +14,9 @@ bool open(const QString &path, QString *error = nullptr);
 
 /* creates a new empty database at @path (which must not exist) and opens it */
 bool create(const QString &path, QString *error = nullptr);
+
+/* IČ is stored as an integer, format it to 8 digits (with leading zeros) */
+QString formatIC(const QVariant &ic);
 
 }
 

@@ -150,3 +150,13 @@ bool Database::create(const QString &path, QString *error)
 
     return true;
 }
+
+QString Database::formatIC(const QVariant &ic)
+{
+    bool ok;
+    const qlonglong val = ic.toLongLong(&ok);
+    if (!ok || val < 0)
+        return ic.toString();
+
+    return QString("%1").arg(val, 8, 10, QChar('0'));
+}
