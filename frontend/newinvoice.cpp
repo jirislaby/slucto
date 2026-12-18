@@ -225,6 +225,8 @@ void NewInvoice::createInv()
     ui->createInvButton->setEnabled(false);
     ui->printInvButton->setEnabled(true);
     ui->pdfInvButton->setEnabled(true);
+
+    emit invoiceCreated(ui->invNOBox->value());
 }
 
 void NewInvoice::printInv()

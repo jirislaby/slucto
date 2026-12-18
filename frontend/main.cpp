@@ -2,6 +2,9 @@
 #include <QCommandLineParser>
 #include <QCoreApplication>
 #include <QDebug>
+#include <QFileInfo>
+#include <QMessageBox>
+#include <QPushButton>
 #include <QTextStream>
 
 #include <cstring>
@@ -9,7 +12,7 @@
 
 #include "database.h"
 #include "invoicelist.h"
-#include "picker.h"
+#include "mainwindow.h"
 
 /* the command line modes do not need (and must not require) a display */
 static bool isCliMode(int argc, char *argv[])
@@ -63,14 +66,14 @@ int main(int argc, char *argv[])
         return EXIT_SUCCESS;
     }
 
-    if (!Database::open(dbFile, &error)) {
-        err << "cannot open database: " << error << "\n";
-        if (dbFile == Database::defaultPath())
-            err << "create one using --create-db\n";
-        return EXIT_FAILURE;
-    }
-
     if (parser.isSet(listOpt)) {
+        if (!Database::open(dbFile, &error)) {
+            err << "cannot open database: " << error << "\n";
+            if (!QFileInfo::exists(dbFile))
+                err << "create one using --create-db\n";
+            return EXIT_FAILURE;
+        }
+
         const QStringList args = parser.positionalArguments();
         long long id = -1;
         if (!args.isEmpty()) {
@@ -84,10 +87,31 @@ int main(int argc, char *argv[])
         return listInvoices(id);
     }
 
+    if (!QFileInfo::exists(dbFile)) {
+        QMessageBox box(QMessageBox::Question, "SlUcto",
+                        QString("Databáze %1 neexistuje.\n\n"
+                                "Vytvořit novou prázdnou databázi?").arg(dbFile));
+        QPushButton *createButton = box.addButton("&Vytvořit", QMessageBox::AcceptRole);
+        box.addButton("&Konec", QMessageBox::RejectRole);
+        box.setDefaultButton(createButton);
+        box.exec();
+        if (box.clickedButton() != createButton)
+            return EXIT_SUCCESS;
+
+        if (!Database::create(dbFile, &error)) {
+            QMessageBox::critical(nullptr, "SlUcto",
+                                  "Nelze vytvořit databázi:\n" + error);
+            return EXIT_FAILURE;
+        }
+    } else if (!Database::open(dbFile, &error)) {
+        QMessageBox::critical(nullptr, "SlUcto", "Nelze otevřít databázi:\n" + error);
+        return EXIT_FAILURE;
+    }
+
     qDebug() << "using database at" << dbFile;
 
-    Picker p;
-    p.show();
+    MainWindow w;
+    w.show();
 
     return app->exec();
 }

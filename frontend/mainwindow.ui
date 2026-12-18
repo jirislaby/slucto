@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>PrintInvoice</class>
- <widget class="QMainWindow" name="PrintInvoice">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -11,14 +11,14 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Tisk faktury</string>
+   <string>SlUcto – faktury</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
     <item>
      <widget class="QLabel" name="label">
       <property name="text">
-       <string>Vyber fakturu k tisku:</string>
+       <string>Faktury:</string>
       </property>
      </widget>
     </item>
@@ -36,10 +36,20 @@
       <property name="horizontalScrollMode">
        <enum>QAbstractItemView::ScrollPerPixel</enum>
       </property>
+      <attribute name="verticalHeaderVisible">
+       <bool>false</bool>
+      </attribute>
      </widget>
     </item>
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <widget class="QPushButton" name="newButton">
+        <property name="text">
+         <string>&amp;Nová faktura</string>
+        </property>
+       </widget>
+      </item>
       <item>
        <spacer name="horizontalSpacer">
         <property name="orientation">
@@ -55,6 +65,9 @@
       </item>
       <item>
        <widget class="QPushButton" name="pdfButton">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
         <property name="text">
          <string>Uložit &amp;PDF</string>
         </property>
@@ -62,6 +75,9 @@
       </item>
       <item>
        <widget class="QPushButton" name="prnButton">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
         <property name="text">
          <string>&amp;Tisk</string>
         </property>
@@ -75,9 +91,6 @@
         <property name="text">
          <string>&amp;Konec</string>
         </property>
-        <property name="shortcut">
-         <string>Esc</string>
-        </property>
        </widget>
       </item>
      </layout>
@@ -86,57 +99,5 @@
   </widget>
  </widget>
  <resources/>
- <connections>
-  <connection>
-   <sender>exitButton</sender>
-   <signal>clicked()</signal>
-   <receiver>PrintInvoice</receiver>
-   <slot>close()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>749</x>
-     <y>577</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>399</x>
-     <y>299</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>invView</sender>
-   <signal>doubleClicked(QModelIndex)</signal>
-   <receiver>PrintInvoice</receiver>
-   <slot>printInvoice()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>684</x>
-     <y>135</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>797</x>
-     <y>92</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>prnButton</sender>
-   <signal>clicked()</signal>
-   <receiver>PrintInvoice</receiver>
-   <slot>printInvoice()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>675</x>
-     <y>579</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>509</x>
-     <y>574</y>
-    </hint>
-   </hints>
-  </connection>
- </connections>
- <slots>
-  <slot>printInvoice()</slot>
- </slots>
+ <connections/>
 </ui>

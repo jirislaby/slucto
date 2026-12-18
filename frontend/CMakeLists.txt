@@ -21,15 +21,12 @@ add_executable(slucto
 	itemmodel.cpp
 	itemmodel.h
 	main.cpp
+	mainwindow.cpp
+	mainwindow.h
+	mainwindow.ui
 	newinvoice.cpp
 	newinvoice.h
 	newinvoice.ui
-	picker.cpp
-	picker.h
-	picker.ui
-	printinvoice.cpp
-	printinvoice.h
-	printinvoice.ui
 	resources.qrc
 )
 

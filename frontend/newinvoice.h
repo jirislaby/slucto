@@ -19,6 +19,9 @@ public:
     explicit NewInvoice(QWidget *parent = 0);
     ~NewInvoice();
 
+signals:
+    void invoiceCreated(int id);
+
 private slots:
     void setupModels();
 

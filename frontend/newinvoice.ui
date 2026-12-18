@@ -329,7 +329,7 @@
       <item>
        <widget class="QPushButton" name="exitButton">
         <property name="text">
-         <string>&amp;Konec</string>
+         <string>&amp;Zavřít</string>
         </property>
         <property name="shortcut">
          <string>Esc</string>
