@@ -67,11 +67,7 @@ void MainWindow::refresh(int selectId)
                     "ORDER BY invoice.id DESC");
     if (query.lastError().isValid())
         qWarning() << "cannot list invoices" << query.lastError();
-#if QT_VERSION >= QT_VERSION_CHECK(6, 2, 0)
     model.setQuery(std::move(query));
-#else
-    model.setQuery(query);
-#endif
     model.setHeaderData(0, Qt::Horizontal, "Číslo");
     model.setHeaderData(1, Qt::Horizontal, "Příjemce");
     model.setHeaderData(2, Qt::Horizontal, "Datum vystavení");

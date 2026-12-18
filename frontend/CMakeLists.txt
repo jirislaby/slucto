@@ -3,10 +3,7 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
 set(QT_COMPONENTS Core Gui PrintSupport Sql Widgets)
-find_package(Qt6 QUIET COMPONENTS ${QT_COMPONENTS})
-if (NOT Qt6_FOUND)
-	find_package(Qt5 REQUIRED COMPONENTS ${QT_COMPONENTS})
-endif()
+find_package(Qt6 6.2 REQUIRED COMPONENTS ${QT_COMPONENTS})
 
 add_compile_definitions(QT_NO_FOREACH QT_DEPRECATED_WARNINGS)
 
