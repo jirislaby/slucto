@@ -11,14 +11,14 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>SlUcto – faktury</string>
+   <string>SlUcto – Invoices</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
     <item>
      <widget class="QLabel" name="label">
       <property name="text">
-       <string>Faktury:</string>
+       <string>Invoices:</string>
       </property>
      </widget>
     </item>
@@ -46,7 +46,7 @@
       <item>
        <widget class="QPushButton" name="newButton">
         <property name="text">
-         <string>&amp;Nová faktura</string>
+         <string>&amp;New Invoice</string>
         </property>
        </widget>
       </item>
@@ -69,7 +69,7 @@
          <bool>false</bool>
         </property>
         <property name="text">
-         <string>Uložit &amp;PDF</string>
+         <string>Save as &amp;PDF</string>
         </property>
        </widget>
       </item>
@@ -79,7 +79,7 @@
          <bool>false</bool>
         </property>
         <property name="text">
-         <string>&amp;Tisk</string>
+         <string>&amp;Print</string>
         </property>
         <property name="default">
          <bool>true</bool>
@@ -89,7 +89,7 @@
       <item>
        <widget class="QPushButton" name="exitButton">
         <property name="text">
-         <string>&amp;Konec</string>
+         <string>&amp;Quit</string>
         </property>
        </widget>
       </item>

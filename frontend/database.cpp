@@ -1,3 +1,4 @@
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -87,7 +88,8 @@ bool openConnection(const QString &path, QString *error)
     if (!query.exec("PRAGMA foreign_keys = ON") ||
             !query.exec("PRAGMA foreign_keys") || !query.next() ||
             query.value(0).toInt() != 1) {
-        setError(error, "cannot enable foreign keys: " + query.lastError().text());
+        setError(error, QCoreApplication::translate("Database", "cannot enable foreign keys: %1")
+                 .arg(query.lastError().text()));
         db.close();
         return false;
     }
@@ -106,7 +108,7 @@ QString Database::defaultPath()
 bool Database::open(const QString &path, QString *error)
 {
     if (!QFileInfo::exists(path)) {
-        setError(error, QString("database file %1 does not exist").arg(path));
+        setError(error, QCoreApplication::translate("Database", "database file %1 does not exist").arg(path));
         return false;
     }
 
@@ -116,13 +118,14 @@ bool Database::open(const QString &path, QString *error)
 bool Database::create(const QString &path, QString *error)
 {
     if (QFileInfo::exists(path)) {
-        setError(error, QString("database file %1 already exists").arg(path));
+        setError(error, QCoreApplication::translate("Database", "database file %1 already exists").arg(path));
         return false;
     }
 
     const QFileInfo fi(path);
     if (!QDir().mkpath(fi.absolutePath())) {
-        setError(error, QString("cannot create directory %1").arg(fi.absolutePath()));
+        setError(error, QCoreApplication::translate("Database", "cannot create directory %1")
+                 .arg(fi.absolutePath()));
         return false;
     }
 

@@ -24,7 +24,7 @@ QVariant InvoiceListModel::data(const QModelIndex &index, int role) const
         if (role == Qt::TextAlignmentRole)
             return int(Qt::AlignRight | Qt::AlignVCenter);
         if (role == Qt::DisplayRole)
-            return QLocale(QLocale::Czech).toString(
+            return QLocale().toString(
                         QSqlQueryModel::data(index, role).toDouble(), 'f', 2);
     }
 
@@ -68,11 +68,11 @@ void MainWindow::refresh(int selectId)
     if (query.lastError().isValid())
         qWarning() << "cannot list invoices" << query.lastError();
     model.setQuery(std::move(query));
-    model.setHeaderData(0, Qt::Horizontal, "Číslo");
-    model.setHeaderData(1, Qt::Horizontal, "Příjemce");
-    model.setHeaderData(2, Qt::Horizontal, "Datum vystavení");
-    model.setHeaderData(3, Qt::Horizontal, "Datum splatnosti");
-    model.setHeaderData(totalColumn, Qt::Horizontal, "Celkem Kč");
+    model.setHeaderData(0, Qt::Horizontal, tr("Number"));
+    model.setHeaderData(1, Qt::Horizontal, tr("Receiver"));
+    model.setHeaderData(2, Qt::Horizontal, tr("Issue date"));
+    model.setHeaderData(3, Qt::Horizontal, tr("Due date"));
+    model.setHeaderData(totalColumn, Qt::Horizontal, tr("Total CZK"));
     model.setHeaderData(totalColumn, Qt::Horizontal,
                         int(Qt::AlignRight | Qt::AlignVCenter), Qt::TextAlignmentRole);
     ui->invView->resizeColumnsToContents();

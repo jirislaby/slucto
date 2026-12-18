@@ -16,3 +16,11 @@ Invoices are rendered and printed (or saved as PDF) directly by the GUI. The
 layout is defined by the HTML template frontend/faktura.html which is built
 into the binary. It can be overridden by placing a modified copy to
 ~/.config/slucto/faktura.html.
+
+The user interface is in English. Translations live in trans/ (Czech in
+trans/slucto_cs.ts). They are compiled to .qm files and installed to
+share/slucto/translations/; the language is chosen according to the locale
+(LANGUAGE, LC_ALL, LC_MESSAGES, LANG). After changing
+translatable strings in the sources, update the .ts files by:
+  ninja update_translations    (or make update_translations)
+and translate the new strings using Qt Linguist.

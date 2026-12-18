@@ -1,3 +1,4 @@
+#include <QCoreApplication>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QString>
@@ -23,7 +24,8 @@ bool listItems(QTextStream &out, long long invoice, double &total)
                   "ORDER BY invoice_item.rowid");
     query.bindValue(":id", invoice);
     if (!query.exec()) {
-        QTextStream(stderr) << "cannot list items: " << query.lastError().text() << "\n";
+        QTextStream(stderr) << QCoreApplication::translate("InvoiceList", "cannot list items: %1")
+                                .arg(query.lastError().text()) << "\n";
         return false;
     }
 
@@ -65,7 +67,8 @@ int listInvoices(long long id)
     if (one)
         query.bindValue(":id", id);
     if (!query.exec()) {
-        QTextStream(stderr) << "cannot list invoices: " << query.lastError().text() << "\n";
+        QTextStream(stderr) << QCoreApplication::translate("InvoiceList", "cannot list invoices: %1")
+                                .arg(query.lastError().text()) << "\n";
         return EXIT_FAILURE;
     }
 
@@ -86,11 +89,11 @@ int listInvoices(long long id)
         if (!listItems(out, invId, total))
             return EXIT_FAILURE;
         if (one)
-            out << QString::asprintf("    Celkem: %.2f\n", total);
+            out << "    " << QCoreApplication::translate("InvoiceList", "Total: %1").arg(total, 0, 'f', 2) << "\n";
     }
 
     if (one && !found) {
-        QTextStream(stderr) << "invoice " << id << " not found\n";
+        QTextStream(stderr) << QCoreApplication::translate("InvoiceList", "invoice %1 not found").arg(id) << "\n";
         return EXIT_FAILURE;
     }
 

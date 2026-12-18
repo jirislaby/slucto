@@ -43,11 +43,11 @@ void NewInvoice::setupModels()
     rcvModel.setTable("receiver");
     rcvModel.setSort(rcvModel.fieldIndex("name"), Qt::AscendingOrder);
     rcvModel.select();
-    rcvModel.setHeaderData(0, Qt::Horizontal, "IČ");
-    rcvModel.setHeaderData(1, Qt::Horizontal, "Název");
-    rcvModel.setHeaderData(2, Qt::Horizontal, "Ulice");
-    rcvModel.setHeaderData(3, Qt::Horizontal, "Město");
-    rcvModel.setHeaderData(4, Qt::Horizontal, "PSČ");
+    rcvModel.setHeaderData(0, Qt::Horizontal, tr("Company ID"));
+    rcvModel.setHeaderData(1, Qt::Horizontal, tr("Name"));
+    rcvModel.setHeaderData(2, Qt::Horizontal, tr("Street"));
+    rcvModel.setHeaderData(3, Qt::Horizontal, tr("City"));
+    rcvModel.setHeaderData(4, Qt::Horizontal, tr("ZIP"));
     ui->rcvView->setModel(&rcvModel);
     ui->rcvView->setItemDelegateForColumn(rcvModel.fieldIndex("ic"),
                                           new ICDelegate(ui->rcvView));
@@ -56,14 +56,14 @@ void NewInvoice::setupModels()
     itmModel.setTable("item");
     itmModel.setSort(1, Qt::AscendingOrder);
     itmModel.select();
-    itmModel.setHeaderData(1, Qt::Horizontal, "Název");
-    itmModel.setHeaderData(2, Qt::Horizontal, "Cena");
+    itmModel.setHeaderData(1, Qt::Horizontal, tr("Name"));
+    itmModel.setHeaderData(2, Qt::Horizontal, tr("Price"));
     const int first = 3;
     itmModel.setFirst(first);
     itmModel.insertColumn(first);
-    itmModel.setHeaderData(first, Qt::Horizontal, "Počet");
+    itmModel.setHeaderData(first, Qt::Horizontal, tr("Count"));
     itmModel.insertColumn(first + 1);
-    itmModel.setHeaderData(first + 1, Qt::Horizontal, "Poznámka");
+    itmModel.setHeaderData(first + 1, Qt::Horizontal, tr("Note"));
     ui->itmView->setModel(&itmModel);
     ui->itmView->setColumnHidden(0, true);
     for (int c = 0; c <= first; c++)
@@ -76,11 +76,11 @@ void NewInvoice::setupModels()
                          QSqlRelation("item", "id", "name"));
     relModel.setFilter(QString("id_invoice = %1").arg(-1));
     relModel.select();
-    relModel.setHeaderData(0, Qt::Horizontal, "ID");
-    relModel.setHeaderData(1, Qt::Horizontal, "Název");
-    relModel.setHeaderData(2, Qt::Horizontal, "Počet");
-    relModel.setHeaderData(3, Qt::Horizontal, "Cena");
-    relModel.setHeaderData(4, Qt::Horizontal, "Poznámka");
+    relModel.setHeaderData(0, Qt::Horizontal, tr("ID"));
+    relModel.setHeaderData(1, Qt::Horizontal, tr("Name"));
+    relModel.setHeaderData(2, Qt::Horizontal, tr("Count"));
+    relModel.setHeaderData(3, Qt::Horizontal, tr("Price"));
+    relModel.setHeaderData(4, Qt::Horizontal, tr("Note"));
     ui->sumItemView->setModel(&relModel);
 }
 

@@ -1,4 +1,5 @@
 #include <QAbstractTextDocumentLayout>
+#include <QCoreApplication>
 #include <QDebug>
 #include <QDesktopServices>
 #include <QDir>
@@ -75,7 +76,7 @@ bool loadInvoice(int id, Invoice &inv, QString &error)
         return false;
     }
     if (!query.next()) {
-        error = QString("Faktura %1 neexistuje.").arg(id);
+        error = QCoreApplication::translate("InvoicePrinter", "Invoice %1 does not exist.").arg(id);
         return false;
     }
 
@@ -185,7 +186,7 @@ bool renderInvoice(const Invoice &inv, QPrinter *printer, QString &error)
 {
     const QString tmpl = loadTemplate();
     if (tmpl.isEmpty()) {
-        error = "Nelze načíst šablonu faktury.";
+        error = QCoreApplication::translate("InvoicePrinter", "Cannot load the invoice template.");
         return false;
     }
 
@@ -220,7 +221,7 @@ bool renderInvoice(const Invoice &inv, QPrinter *printer, QString &error)
 
     QPainter painter;
     if (!painter.begin(printer)) {
-        error = "Nelze zahájit tisk.";
+        error = QCoreApplication::translate("InvoicePrinter", "Cannot start printing.");
         return false;
     }
     painter.scale(scale, scale);
@@ -276,7 +277,7 @@ void InvoicePrinter::preview(int id, QWidget *parent)
     QString error;
 
     if (!loadInvoice(id, inv, error)) {
-        QMessageBox::critical(parent, "Chyba", error);
+        QMessageBox::critical(parent, QCoreApplication::translate("InvoicePrinter", "Error"), error);
         return;
     }
 
@@ -284,7 +285,7 @@ void InvoicePrinter::preview(int id, QWidget *parent)
     setupPrinter(printer, id);
 
     QPrintPreviewDialog dialog(&printer, parent);
-    dialog.setWindowTitle(QString("Faktura %1").arg(id));
+    dialog.setWindowTitle(QCoreApplication::translate("InvoicePrinter", "Invoice %1").arg(id));
     QObject::connect(&dialog, &QPrintPreviewDialog::paintRequested,
                      [&inv](QPrinter *p) {
         QString err;
@@ -300,15 +301,15 @@ void InvoicePrinter::savePdf(int id, QWidget *parent)
     QString error;
 
     if (!loadInvoice(id, inv, error)) {
-        QMessageBox::critical(parent, "Chyba", error);
+        QMessageBox::critical(parent, QCoreApplication::translate("InvoicePrinter", "Error"), error);
         return;
     }
 
     const QDir docDir(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
     const QString fileName = QFileDialog::getSaveFileName(parent,
-            "Uložit fakturu jako PDF",
+            QCoreApplication::translate("InvoicePrinter", "Save Invoice as PDF"),
             docDir.filePath(QString("faktura_%1.pdf").arg(id)),
-            "PDF (*.pdf)");
+            QCoreApplication::translate("InvoicePrinter", "PDF files (*.pdf)"));
     if (fileName.isEmpty())
         return;
 
@@ -318,7 +319,7 @@ void InvoicePrinter::savePdf(int id, QWidget *parent)
     printer.setOutputFileName(fileName);
 
     if (!renderInvoice(inv, &printer, error)) {
-        QMessageBox::critical(parent, "Chyba", error);
+        QMessageBox::critical(parent, QCoreApplication::translate("InvoicePrinter", "Error"), error);
         return;
     }
 

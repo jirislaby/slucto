@@ -11,21 +11,18 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Nová faktura</string>
+   <string>New Invoice</string>
   </property>
   <widget class="QWidget" name="centralWidget">
    <layout class="QVBoxLayout" name="verticalLayout">
     <item>
      <widget class="QTabWidget" name="tabWidget">
-      <property name="whatsThis">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-      </property>
       <property name="currentIndex">
        <number>0</number>
       </property>
       <widget class="QWidget" name="tab_rcv">
        <attribute name="title">
-        <string>Příjemce</string>
+        <string>Receiver</string>
        </attribute>
        <layout class="QVBoxLayout" name="verticalLayout_2">
         <item>
@@ -49,7 +46,7 @@
           <item>
            <widget class="QLabel" name="filtRcvLabel">
             <property name="text">
-             <string>Filtr:</string>
+             <string>Filter:</string>
             </property>
            </widget>
           </item>
@@ -59,7 +56,7 @@
           <item>
            <widget class="QPushButton" name="newRcvButton">
             <property name="text">
-             <string>Nový příjemce</string>
+             <string>New Receiver</string>
             </property>
            </widget>
           </item>
@@ -69,7 +66,7 @@
       </widget>
       <widget class="QWidget" name="tab_items">
        <attribute name="title">
-        <string>Položky</string>
+        <string>Items</string>
        </attribute>
        <layout class="QVBoxLayout" name="verticalLayout_3">
         <item>
@@ -90,7 +87,7 @@
           <item>
            <widget class="QLabel" name="filtItmLabel">
             <property name="text">
-             <string>Filtr:</string>
+             <string>Filter:</string>
             </property>
            </widget>
           </item>
@@ -100,7 +97,7 @@
           <item>
            <widget class="QPushButton" name="pushButton_2">
             <property name="text">
-             <string>Nová položka</string>
+             <string>New Item</string>
             </property>
            </widget>
           </item>
@@ -110,7 +107,7 @@
       </widget>
       <widget class="QWidget" name="tab_sum">
        <attribute name="title">
-        <string>Shrnutí</string>
+        <string>Summary</string>
        </attribute>
        <layout class="QVBoxLayout" name="verticalLayout_4">
         <item>
@@ -118,13 +115,13 @@
           <item>
            <widget class="QGroupBox" name="groupBox_2">
             <property name="title">
-             <string>Faktura</string>
+             <string>Invoice</string>
             </property>
             <layout class="QFormLayout" name="formLayout">
              <item row="0" column="0">
               <widget class="QLabel" name="label_6">
                <property name="text">
-                <string>Číslo</string>
+                <string>Number</string>
                </property>
               </widget>
              </item>
@@ -138,14 +135,14 @@
              <item row="1" column="0">
               <widget class="QLabel" name="label_2">
                <property name="text">
-                <string>Datum vystavení</string>
+                <string>Issue date</string>
                </property>
               </widget>
              </item>
              <item row="1" column="1">
               <widget class="QDateEdit" name="issEdit">
                <property name="displayFormat">
-                <string>dd.MM.yyyy</string>
+                <string notr="true">dd.MM.yyyy</string>
                </property>
                <property name="calendarPopup">
                 <bool>true</bool>
@@ -155,14 +152,14 @@
              <item row="2" column="0">
               <widget class="QLabel" name="label">
                <property name="text">
-                <string>Datum splatnosti</string>
+                <string>Due date</string>
                </property>
               </widget>
              </item>
              <item row="2" column="1">
               <widget class="QDateEdit" name="dueEdit">
                <property name="displayFormat">
-                <string>dd.MM.yyyy</string>
+                <string notr="true">dd.MM.yyyy</string>
                </property>
                <property name="calendarPopup">
                 <bool>true</bool>
@@ -175,20 +172,20 @@
           <item>
            <widget class="QGroupBox" name="rcvGroupBox">
             <property name="title">
-             <string>Příjemce</string>
+             <string>Receiver</string>
             </property>
             <layout class="QFormLayout" name="formLayout_2">
              <item row="0" column="0">
               <widget class="QLabel" name="label_3">
                <property name="text">
-                <string>IČ</string>
+                <string>Company ID</string>
                </property>
               </widget>
              </item>
              <item row="1" column="0">
               <widget class="QLabel" name="label_4">
                <property name="text">
-                <string>Název</string>
+                <string>Name</string>
                </property>
               </widget>
              </item>
@@ -205,7 +202,7 @@
              <item row="3" column="0">
               <widget class="QLabel" name="label_5">
                <property name="text">
-                <string>Město</string>
+                <string>City</string>
                </property>
               </widget>
              </item>
@@ -237,7 +234,7 @@
         <item>
          <widget class="QGroupBox" name="itmGroupBox">
           <property name="title">
-           <string>Položky</string>
+           <string>Items</string>
           </property>
           <layout class="QVBoxLayout" name="verticalLayout_5">
            <item>
@@ -264,7 +261,7 @@
              </font>
             </property>
             <property name="text">
-             <string>Vytvořit fakturu</string>
+             <string>Create Invoice</string>
             </property>
            </widget>
           </item>
@@ -274,7 +271,7 @@
              <bool>false</bool>
             </property>
             <property name="text">
-             <string>Tisk faktury</string>
+             <string>Print Invoice</string>
             </property>
            </widget>
           </item>
@@ -284,7 +281,7 @@
              <bool>false</bool>
             </property>
             <property name="text">
-             <string>Uložit PDF</string>
+             <string>Save as PDF</string>
             </property>
            </widget>
           </item>
@@ -312,14 +309,14 @@
       <item>
        <widget class="QPushButton" name="backButton">
         <property name="text">
-         <string>Z&amp;pět</string>
+         <string>&amp;Back</string>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QPushButton" name="fwdButton">
         <property name="text">
-         <string>&amp;Vpřed</string>
+         <string>&amp;Next</string>
         </property>
         <property name="default">
          <bool>true</bool>
@@ -329,10 +326,10 @@
       <item>
        <widget class="QPushButton" name="exitButton">
         <property name="text">
-         <string>&amp;Zavřít</string>
+         <string>&amp;Close</string>
         </property>
         <property name="shortcut">
-         <string>Esc</string>
+         <string notr="true">Esc</string>
         </property>
        </widget>
       </item>
