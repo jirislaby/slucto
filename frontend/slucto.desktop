@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=SlUcto
+GenericName=Invoicing
+GenericName[cs]=Fakturace
+Comment=Simple invoicing program
+Comment[cs]=Jednoduchý program pro fakturaci
+Exec=slucto
+Icon=x-office-document
+Terminal=false
+Categories=Office;Finance;Qt;
+Keywords=invoice;accounting;
+Keywords[cs]=faktura;účetnictví;

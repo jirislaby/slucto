@@ -52,3 +52,7 @@ install(FILES ${QM_FILES}
 install(TARGETS slucto
 	RUNTIME
 )
+
+install(FILES slucto.desktop
+	DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
+)

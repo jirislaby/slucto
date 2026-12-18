@@ -39,6 +39,7 @@ int main(int argc, char *argv[])
         app = std::make_unique<QApplication>(argc, argv);
     QCoreApplication::setApplicationName("slucto");
     QCoreApplication::setApplicationVersion("1.0.0");
+    QGuiApplication::setDesktopFileName("slucto");
 
     /* Qt's own strings (standard dialogs and buttons) */
     QTranslator qtTranslator;
