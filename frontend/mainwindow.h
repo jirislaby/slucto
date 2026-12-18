@@ -5,6 +5,8 @@
 #include <QMainWindow>
 #include <QSqlQueryModel>
 
+#include <memory>
+
 namespace Ui {
 class MainWindow;
 }
@@ -35,7 +37,7 @@ private slots:
     void selectionChanged();
 
 private:
-    Ui::MainWindow *ui;
+    std::unique_ptr<Ui::MainWindow> ui;
     InvoiceListModel model;
 
     QList<int> selectedIds() const;

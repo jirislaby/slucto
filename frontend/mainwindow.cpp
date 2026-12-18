@@ -33,7 +33,7 @@ QVariant InvoiceListModel::data(const QModelIndex &index, int role) const
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
-    ui(new Ui::MainWindow)
+    ui(std::make_unique<Ui::MainWindow>())
 {
     ui->setupUi(this);
     setGeometry(QStyle::alignedRect(Qt::LeftToRight, Qt::AlignCenter,
@@ -51,10 +51,8 @@ MainWindow::MainWindow(QWidget *parent) :
             this, &MainWindow::selectionChanged);
 }
 
-MainWindow::~MainWindow()
-{
-    delete ui;
-}
+/* here, as Ui::MainWindow is incomplete in the header */
+MainWindow::~MainWindow() = default;
 
 void MainWindow::refresh(int selectId)
 {

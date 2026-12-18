@@ -26,7 +26,7 @@ public:
 
 NewInvoice::NewInvoice(QWidget *parent) :
     QMainWindow(parent),
-    ui(new Ui::NewInvoice)
+    ui(std::make_unique<Ui::NewInvoice>())
 {
     ui->setupUi(this);
     setGeometry(QStyle::alignedRect(Qt::LeftToRight, Qt::AlignCenter,
@@ -84,10 +84,8 @@ void NewInvoice::setupModels()
     ui->sumItemView->setModel(&relModel);
 }
 
-NewInvoice::~NewInvoice()
-{
-    delete ui;
-}
+/* here, as Ui::NewInvoice is incomplete in the header */
+NewInvoice::~NewInvoice() = default;
 
 void NewInvoice::buttonsEnable()
 {

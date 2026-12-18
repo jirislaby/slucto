@@ -34,9 +34,9 @@ int main(int argc, char *argv[])
 {
     std::unique_ptr<QCoreApplication> app;
     if (isCliMode(argc, argv))
-        app.reset(new QCoreApplication(argc, argv));
+        app = std::make_unique<QCoreApplication>(argc, argv);
     else
-        app.reset(new QApplication(argc, argv));
+        app = std::make_unique<QApplication>(argc, argv);
     QCoreApplication::setApplicationName("slucto");
     QCoreApplication::setApplicationVersion("1.0.0");
 

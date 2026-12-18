@@ -2,6 +2,8 @@
 #define NEWINVOICE_H
 
 #include <QMainWindow>
+
+#include <memory>
 #include <QtSql>
 #include <QString>
 
@@ -16,7 +18,7 @@ class NewInvoice : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit NewInvoice(QWidget *parent = 0);
+    explicit NewInvoice(QWidget *parent = nullptr);
     ~NewInvoice();
 
 signals:
@@ -39,7 +41,7 @@ private slots:
     void savePdf();
 
 private:
-    Ui::NewInvoice *ui;
+    std::unique_ptr<Ui::NewInvoice> ui;
     QSqlTableModel rcvModel;
     ItemModel itmModel;
     QSqlRelationalTableModel relModel;

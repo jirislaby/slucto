@@ -13,13 +13,11 @@ private:
     /* indexed by item ID, so that they survive filtering/sorting */
     QMap<int, int> counts;
     QMap<int, QString> comments;
-    int first;
+    int first = 0;
 
     QVariant itemId(int row) const;
 
 public:
-    ItemModel() : counts(), comments(), first(0) {}
-
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const;
     bool setData(const QModelIndex &index, const QVariant &value,
                             int role = Qt::EditRole);
