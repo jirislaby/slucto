@@ -3,7 +3,14 @@ SlUcto
 ======
 
 SlUcto is a simple accounting program to generate invoices. It is written in
-perl (the commandline part) and Qt (the GUI).
+Qt.
+
+The database is stored in ~/.config/slucto/slucto.db. A new empty one can be
+created by:
+  slucto --create-db
+
+Invoices can be listed on the command line by:
+  slucto --list [id]
 
 Invoices are rendered and printed (or saved as PDF) directly by the GUI. The
 layout is defined by the HTML template frontend/faktura.html which is built

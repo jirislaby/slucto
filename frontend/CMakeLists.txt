@@ -11,9 +11,13 @@ endif()
 add_compile_definitions(QT_NO_FOREACH QT_DEPRECATED_WARNINGS)
 
 add_executable(slucto
+	database.cpp
+	database.h
 	faktura.html
 	invoiceprinter.cpp
 	invoiceprinter.h
+	invoicelist.cpp
+	invoicelist.h
 	itemmodel.cpp
 	itemmodel.h
 	main.cpp

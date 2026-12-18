@@ -16,10 +16,3 @@ if (USE_WERROR)
 endif()
 
 add_subdirectory(frontend)
-
-install(PROGRAMS slucto_cli slucto_create
-	TYPE BIN
-)
-install(FILES faktura/faktura.tex
-	DESTINATION ${CMAKE_INSTALL_DATADIR}/${CMAKE_PROJECT_NAME}/
-)
