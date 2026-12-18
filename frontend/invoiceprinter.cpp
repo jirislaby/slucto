@@ -21,19 +21,21 @@
 #include <QUrl>
 #include <QVariant>
 
+#include <optional>
+
 #include "database.h"
 #include "invoiceprinter.h"
 
 namespace {
 
 /* everything after this marker in the template is put to the page bottom */
-const QString footerMarker("<!--PATICKA-->");
+constexpr QLatin1StringView footerMarker("<!--PATICKA-->");
 
 /* the documents are laid out at this resolution and scaled to the printer */
-const qreal docDpi = 96;
+constexpr qreal docDpi = 96;
 
 struct Invoice {
-    int id;
+    int id = 0;
     QString var;
     QString issuance;
     QString due;
@@ -43,7 +45,7 @@ struct Invoice {
     QString rcvZip;
     QString rcvIC;
     QString itemRows;
-    double total;
+    double total = 0;
 };
 
 QString money(double value)
@@ -60,8 +62,9 @@ QString cleanText(const QString &str)
     return res.toHtmlEscaped();
 }
 
-bool loadInvoice(int id, Invoice &inv, QString &error)
+std::optional<Invoice> loadInvoice(int id, QString &error)
 {
+    Invoice inv;
     QSqlQuery query;
     query.prepare("SELECT invoice.id, "
                   "strftime('%d. %m. %Y', invoice.issuance, 'unixepoch', 'localtime'), "
@@ -73,11 +76,11 @@ bool loadInvoice(int id, Invoice &inv, QString &error)
     query.bindValue(":id", id);
     if (!query.exec()) {
         error = query.lastError().text();
-        return false;
+        return std::nullopt;
     }
     if (!query.next()) {
         error = QCoreApplication::translate("InvoicePrinter", "Invoice %1 does not exist.").arg(id);
-        return false;
+        return std::nullopt;
     }
 
     inv.id = query.value(0).toInt();
@@ -98,11 +101,9 @@ bool loadInvoice(int id, Invoice &inv, QString &error)
     query.bindValue(":id", id);
     if (!query.exec()) {
         error = query.lastError().text();
-        return false;
+        return std::nullopt;
     }
 
-    inv.itemRows.clear();
-    inv.total = 0;
     for (int row = 0; query.next(); row++) {
         QString name = query.value(0).toString();
         const QString note = query.value(1).toString();
@@ -124,7 +125,7 @@ bool loadInvoice(int id, Invoice &inv, QString &error)
         inv.total += sum;
     }
 
-    return true;
+    return inv;
 }
 
 QString loadTemplate()
@@ -192,8 +193,7 @@ bool renderInvoice(const Invoice &inv, QPrinter *printer, QString &error)
 
     QString bodyHtml = fillTemplate(tmpl, inv);
     QString footerHtml;
-    const int footerIdx = bodyHtml.indexOf(footerMarker);
-    if (footerIdx >= 0) {
+    if (const qsizetype footerIdx = bodyHtml.indexOf(footerMarker); footerIdx >= 0) {
         footerHtml = bodyHtml.mid(footerIdx + footerMarker.length());
         bodyHtml.truncate(footerIdx);
     }
@@ -261,10 +261,10 @@ void setupPrinter(QPrinter &printer, int id)
 
 bool InvoicePrinter::render(int id, QPrinter *printer, QString *error)
 {
-    Invoice inv;
     QString err;
+    const std::optional<Invoice> inv = loadInvoice(id, err);
 
-    bool ok = loadInvoice(id, inv, err) && renderInvoice(inv, printer, err);
+    const bool ok = inv && renderInvoice(*inv, printer, err);
     if (!ok && error)
         *error = err;
 
@@ -273,10 +273,9 @@ bool InvoicePrinter::render(int id, QPrinter *printer, QString *error)
 
 void InvoicePrinter::preview(int id, QWidget *parent)
 {
-    Invoice inv;
     QString error;
-
-    if (!loadInvoice(id, inv, error)) {
+    const std::optional<Invoice> inv = loadInvoice(id, error);
+    if (!inv) {
         QMessageBox::critical(parent, QCoreApplication::translate("InvoicePrinter", "Error"), error);
         return;
     }
@@ -289,18 +288,17 @@ void InvoicePrinter::preview(int id, QWidget *parent)
     QObject::connect(&dialog, &QPrintPreviewDialog::paintRequested,
                      [&inv](QPrinter *p) {
         QString err;
-        if (!renderInvoice(inv, p, err))
-            qWarning() << "cannot render invoice" << inv.id << err;
+        if (!renderInvoice(*inv, p, err))
+            qWarning() << "cannot render invoice" << inv->id << err;
     });
     dialog.exec();
 }
 
 void InvoicePrinter::savePdf(int id, QWidget *parent)
 {
-    Invoice inv;
     QString error;
-
-    if (!loadInvoice(id, inv, error)) {
+    const std::optional<Invoice> inv = loadInvoice(id, error);
+    if (!inv) {
         QMessageBox::critical(parent, QCoreApplication::translate("InvoicePrinter", "Error"), error);
         return;
     }
@@ -318,7 +316,7 @@ void InvoicePrinter::savePdf(int id, QWidget *parent)
     printer.setOutputFormat(QPrinter::PdfFormat);
     printer.setOutputFileName(fileName);
 
-    if (!renderInvoice(inv, &printer, error)) {
+    if (!renderInvoice(*inv, &printer, error)) {
         QMessageBox::critical(parent, QCoreApplication::translate("InvoicePrinter", "Error"), error);
         return;
     }

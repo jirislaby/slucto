@@ -10,8 +10,9 @@
 #include <QTextStream>
 #include <QTranslator>
 
-#include <cstring>
+#include <algorithm>
 #include <memory>
+#include <string_view>
 
 #include "database.h"
 #include "invoicelist.h"
@@ -20,14 +21,13 @@
 /* the command line modes do not need (and must not require) a display */
 static bool isCliMode(int argc, char *argv[])
 {
-    for (int i = 1; i < argc; i++) {
-        if (!strcmp(argv[i], "-l") || !strcmp(argv[i], "--list") ||
-                !strcmp(argv[i], "--create-db") ||
-                !strcmp(argv[i], "-h") || !strcmp(argv[i], "--help") ||
-                !strcmp(argv[i], "-v") || !strcmp(argv[i], "--version"))
-            return true;
-    }
-    return false;
+    static constexpr std::string_view cliOpts[] {
+        "-l", "--list", "--create-db", "-h", "--help", "-v", "--version",
+    };
+
+    return std::any_of(argv + 1, argv + argc, [](std::string_view arg) {
+        return std::find(std::begin(cliOpts), std::end(cliOpts), arg) != std::end(cliOpts);
+    });
 }
 
 int main(int argc, char *argv[])
@@ -62,7 +62,7 @@ int main(int argc, char *argv[])
     QCommandLineOption dbOpt("database", QCoreApplication::translate("main", "Use database <file>."),
                              QCoreApplication::translate("main", "file"),
                              Database::defaultPath());
-    QCommandLineOption listOpt(QStringList() << "l" << "list",
+    QCommandLineOption listOpt({ "l", "list" },
                                QCoreApplication::translate("main", "List invoices (only <id> if given) and exit."));
     QCommandLineOption createOpt("create-db",
                                  QCoreApplication::translate("main", "Create a new empty database and exit."));

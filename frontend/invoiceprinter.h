@@ -16,7 +16,7 @@ class QWidget;
 namespace InvoicePrinter {
 
 /* renders invoice @id to @printer (which may also be a PDF printer) */
-bool render(int id, QPrinter *printer, QString *error = nullptr);
+[[nodiscard]] bool render(int id, QPrinter *printer, QString *error = nullptr);
 
 /* shows a print preview dialog with a possibility to print */
 void preview(int id, QWidget *parent);

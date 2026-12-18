@@ -4,7 +4,7 @@
 <context>
     <name>Database</name>
     <message>
-        <location filename="../frontend/database.cpp" line="+91"/>
+        <location filename="../frontend/database.cpp" line="+92"/>
         <source>cannot enable foreign keys: %1</source>
         <translation>nelze zapnout cizí klíče: %1</translation>
     </message>
@@ -27,7 +27,7 @@
 <context>
     <name>InvoiceList</name>
     <message>
-        <location filename="../frontend/invoicelist.cpp" line="+27"/>
+        <location filename="../frontend/invoicelist.cpp" line="+28"/>
         <source>cannot list items: %1</source>
         <translation>nelze vypsat položky: %1</translation>
     </message>
@@ -50,34 +50,34 @@
 <context>
     <name>InvoicePrinter</name>
     <message>
-        <location filename="../frontend/invoiceprinter.cpp" line="+79"/>
+        <location filename="../frontend/invoiceprinter.cpp" line="+82"/>
         <source>Invoice %1 does not exist.</source>
         <translation>Faktura %1 neexistuje.</translation>
     </message>
     <message>
-        <location line="+110"/>
+        <location line="+108"/>
         <source>Cannot load the invoice template.</source>
         <translation>Nelze načíst šablonu faktury.</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+34"/>
         <source>Cannot start printing.</source>
         <translation>Nelze zahájit tisk.</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+24"/>
+        <location line="+55"/>
+        <location line="+23"/>
         <location line="+18"/>
         <source>Error</source>
         <translation>Chyba</translation>
     </message>
     <message>
-        <location line="-34"/>
+        <location line="-33"/>
         <source>Invoice %1</source>
         <translation>Faktura %1</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+21"/>
         <source>Save Invoice as PDF</source>
         <translation>Uložit fakturu jako PDF</translation>
     </message>
@@ -120,7 +120,7 @@
         <translation>&amp;Konec</translation>
     </message>
     <message>
-        <location filename="../frontend/mainwindow.cpp" line="+71"/>
+        <location filename="../frontend/mainwindow.cpp" line="+69"/>
         <source>Number</source>
         <translation>Číslo</translation>
     </message>

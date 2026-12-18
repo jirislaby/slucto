@@ -10,10 +10,10 @@ namespace Database {
 QString defaultPath();
 
 /* opens an existing database @path and enables foreign keys */
-bool open(const QString &path, QString *error = nullptr);
+[[nodiscard]] bool open(const QString &path, QString *error = nullptr);
 
 /* creates a new empty database at @path (which must not exist) and opens it */
-bool create(const QString &path, QString *error = nullptr);
+[[nodiscard]] bool create(const QString &path, QString *error = nullptr);
 
 /* IČ is stored as an integer, format it to 8 digits (with leading zeros) */
 QString formatIC(const QVariant &ic);

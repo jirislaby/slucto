@@ -15,7 +15,7 @@
 #include "ui_mainwindow.h"
 
 namespace {
-const int totalColumn = 4;
+constexpr int totalColumn = 4;
 }
 
 QVariant InvoiceListModel::data(const QModelIndex &index, int role) const

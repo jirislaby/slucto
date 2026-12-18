@@ -6,13 +6,14 @@
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QStandardPaths>
-#include <QStringList>
+
+#include <string_view>
 
 #include "database.h"
 
 namespace {
 
-const QStringList schema {
+constexpr std::string_view schema[] {
     "CREATE TABLE receiver("
         "ic INTEGER PRIMARY KEY, "
         "name TEXT NOT NULL, "
@@ -135,9 +136,9 @@ bool Database::create(const QString &path, QString *error)
     QSqlDatabase db = QSqlDatabase::database();
     db.transaction();
     QSqlQuery query(db);
-    for (const QString &stmt : schema) {
-        if (!query.exec(stmt)) {
-            setError(error, QString("%1: %2").arg(stmt, query.lastError().text()));
+    for (const std::string_view stmt : schema) {
+        if (!query.exec(QString::fromLatin1(stmt.data(), stmt.size()))) {
+            setError(error, QString("%1: %2").arg(query.lastQuery(), query.lastError().text()));
             db.rollback();
             db.close();
             QFile::remove(path);

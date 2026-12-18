@@ -3,7 +3,7 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
 set(QT_COMPONENTS Core Gui PrintSupport Sql Widgets)
-find_package(Qt6 6.2 REQUIRED COMPONENTS ${QT_COMPONENTS} LinguistTools)
+find_package(Qt6 6.4 REQUIRED COMPONENTS ${QT_COMPONENTS} LinguistTools)
 
 add_compile_definitions(QT_NO_FOREACH QT_DEPRECATED_WARNINGS)
 

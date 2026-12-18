@@ -5,6 +5,7 @@
 #include <QTextStream>
 #include <QVariant>
 
+#include <algorithm>
 #include <cstdio>
 #include <unistd.h>
 
@@ -12,7 +13,7 @@
 
 namespace {
 
-const int nameWidth = 75;
+constexpr int nameWidth = 75;
 
 bool listItems(QTextStream &out, long long invoice, double &total)
 {
@@ -39,7 +40,7 @@ bool listItems(QTextStream &out, long long invoice, double &total)
         const double price = query.value(3).toDouble();
         const double sum = count * price;
         /* pad by characters, not by UTF-16 units */
-        const int pad = qMax(0, nameWidth - int(name.toUcs4().size()));
+        const int pad = std::max(0, nameWidth - int(name.toUcs4().size()));
 
         out << "    " << name << QString(pad, ' ')
             << QString::asprintf(" %4d * %6.2f = %6.2f\n", count, price, sum);
